@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Kingdom of Masterminds — a home for ideas, projects, and intelligent creation.">
+<title>Kingdom of Masterminds</title>
+<style>
+:root{--bg:#090b12;--panel:#111521;--panel2:#171d2b;--gold:#e8bd69;--gold2:#ffdf9a;--text:#f4f1e9;--muted:#a7adbd;--line:rgba(232,189,105,.2);--green:#8bd5ad;--shadow:0 20px 60px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252039 0%,transparent 48%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(9,11,18,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.07em;font-size:.92rem}.crest{width:38px;height:38px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:21px;box-shadow:inset 0 0 18px rgba(232,189,105,.12)}.navlinks{display:flex;align-items:center;gap:24px}.navlinks a{color:var(--muted);text-decoration:none;font-size:.9rem}.navlinks a:hover{color:var(--gold2)}.nav-cta,.primary{background:linear-gradient(135deg,var(--gold2),#c89545);color:#17120a;border:0;border-radius:999px;padding:11px 18px;font-weight:800;box-shadow:0 8px 24px rgba(232,189,105,.15)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;padding:8px 11px;font-size:20px}
+.hero{padding:88px 0 64px;text-align:center;position:relative;overflow:hidden}.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(2.7rem,8vw,6.2rem);line-height:1.02;letter-spacing:.025em;margin:18px auto 18px;max-width:1000px;color:#f8e9c8;text-shadow:0 3px 0 #8e6b37,0 8px 28px rgba(232,189,105,.2);transform:perspective(700px) rotateX(3deg)}.hero p{max-width:650px;margin:0 auto 27px;color:var(--muted);font-size:1.06rem}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.secondary{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:700}.hero-orbit{width:180px;height:180px;border:1px solid rgba(232,189,105,.16);border-radius:50%;position:absolute;left:50%;top:38px;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 80px rgba(232,189,105,.07)}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;inset:18px;border:1px dashed rgba(232,189,105,.17);border-radius:50%}.hero-orbit:after{inset:42px;border-style:solid}
+.section{padding:40px 0 66px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.section-head h2{font:700 clamp(1.8rem,4vw,2.5rem) Georgia,serif;margin:5px 0}.section-head p{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature,.project-card,.jarvis-panel{background:linear-gradient(145deg,rgba(25,31,47,.96),rgba(14,18,28,.96));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.feature{padding:23px}.feature-icon{width:46px;height:46px;border-radius:14px;background:rgba(232,189,105,.1);display:grid;place-items:center;color:var(--gold2);font-size:23px;margin-bottom:15px}.feature h3{margin:0 0 7px}.feature p{margin:0;color:var(--muted);font-size:.93rem}
+.jarvis-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:18px}.jarvis-panel{padding:20px}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.jarvis-name{display:flex;align-items:center;gap:11px}.orb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff1c9,#d9a64e 35%,#4c351c 75%);color:#17120a;font-weight:900;box-shadow:0 0 22px rgba(232,189,105,.25)}.status{font-size:.75rem;color:var(--green)}.status:before{content:"";display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px}.chatlog{height:260px;overflow:auto;padding:5px 2px 15px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:11px 14px;border-radius:15px;font-size:.92rem}.msg.bot{background:#1c2434;border:1px solid rgba(255,255,255,.06);align-self:flex-start}.msg.user{background:rgba(232,189,105,.16);border:1px solid var(--line);align-self:flex-end}.chat-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.chip{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:7px 11px;font-size:.8rem}.chip.active{background:rgba(232,189,105,.16)}.chat-compose{display:flex;gap:8px}.chat-compose input{min-width:0;flex:1;background:#0b0f18;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px;color:var(--text);outline:none}.chat-compose input:focus,.project-form input:focus,.project-form textarea:focus{border-color:var(--gold)}.send{border:0;border-radius:12px;background:var(--gold);color:#1a140b;padding:0 17px;font-weight:900}.hint{font-size:.75rem;color:var(--muted);margin:10px 2px 0}.cap-list{list-style:none;padding:0;margin:12px 0 0}.cap-list li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:.9rem}.cap-list li span{color:var(--gold2);margin-right:8px}
+.project-tools{display:flex;gap:10px;align-items:center}.project-tools input{background:#0b0f18;border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px 12px;color:var(--text);min-width:0;width:210px}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.project-card{padding:19px;min-height:175px;display:flex;flex-direction:column}.project-card .tag{color:var(--gold);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800}.project-card h3{margin:8px 0 5px}.project-card p{margin:0;color:var(--muted);font-size:.9rem}.project-card small{margin-top:auto;padding-top:17px;color:#81899a}.empty{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.project-form{display:none;margin:0 0 18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.project-form.show{display:block}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.project-form input,.project-form textarea{width:100%;background:#0b0f18;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px;color:var(--text);outline:none}.project-form textarea{grid-column:1/-1;min-height:80px;resize:vertical}.form-actions{display:flex;gap:9px;margin-top:10px}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;color:var(--muted);font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.gold{color:var(--gold2)}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;padding:18px;background:#0d111b;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{padding:8px}.menu{display:block}.nav-cta{display:none}.grid,.project-grid{grid-template-columns:1fr 1fr}.jarvis-layout{grid-template-columns:1fr}.hero{padding:72px 0 48px}.hero-orbit{top:22px;width:145px;height:145px}}
+@media(max-width:520px){.wrap{width:min(100% - 26px,1160px)}.nav{height:64px}.navlinks{top:64px}.brand{font-size:.78rem;letter-spacing:.04em}.crest{width:34px;height:34px}.hero{padding:62px 0 38px}.hero h1{font-size:clamp(2.45rem,13vw,4rem)}.hero p{font-size:.95rem}.grid,.project-grid{grid-template-columns:1fr}.section{padding:30px 0 48px}.section-head{align-items:start;flex-direction:column}.project-tools{width:100%}.project-tools input{flex:1;width:100%}.chat-compose input{padding:11px}.send{padding:0 13px}.form-grid{grid-template-columns:1fr}.project-form textarea{grid-column:auto}.chatlog{height:235px}}
+@media(prefers-reduced-motion:no-preference){.orb{animation:pulse 3s ease-in-out infinite alternate}.hero h1{animation:rise 1s ease-out both}@keyframes pulse{to{box-shadow:0 0 34px rgba(232,189,105,.48);transform:scale(1.04)}}@keyframes rise{from{opacity:0;transform:perspective(700px) rotateX(12deg) translateY(12px)}to{opacity:1;transform:perspective(700px) rotateX(3deg) translateY(0)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="crest">♛</span><span>KINGDOM OF<br>MASTERMINDS</span></a>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#jarvis">Jarvis AI</a><a href="#projects">Project Center</a><a href="#abilities">Abilities</a></nav>
+<button class="nav-cta" onclick="document.querySelector('#jarvis').scrollIntoView()">Enter Jarvis</button>
+<button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</div></header>
+<main id="home">
+<section class="hero"><div class="hero-orbit"></div><div class="wrap" style="position:relative">
+<div class="eyebrow">A kingdom built on imagination</div>
+<h1>KINGDOM OF<br><span class="gold">MASTERMINDS</span></h1>
+<p>Think beyond limits. Build bold ideas. Meet <strong class="gold">Jarvis</strong> — your AI workspace — and bring your projects to life.</p>
+<div class="hero-actions"><a class="primary" href="#jarvis" style="text-decoration:none">Explore Jarvis ↗</a><a class="secondary" href="#projects" style="text-decoration:none">Visit Project Center</a></div>
+</div></section>
+<section class="section" id="abilities"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Inside the kingdom</div><h2>One place. Many possibilities.</h2><p>Tools for curious minds, creators, and problem-solvers.</p></div></div>
+<div class="grid">
+<article class="feature"><div class="feature-icon">✦</div><h3>Image Creation</h3><p>Turn a written idea into an original visual concept with Jarvis when image generation is connected.</p></article>
+<article class="feature"><div class="feature-icon">◈</div><h3>Deep Thinking</h3><p>Work through difficult questions, compare ideas, and get structured explanations.</p></article>
+<article class="feature"><div class="feature-icon">⌘</div><h3>Project Center</h3><p>Collect your concepts, track experiments, and showcase what you are building.</p></article>
+</div></div></section>
+<section class="section" id="jarvis"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Your intelligent workspace</div><h2>Meet Jarvis</h2><p>A clear space to ask, explore, and create.</p></div></div>
+<div class="jarvis-layout">
+<div class="jarvis-panel">
+<div class="panel-top"><div class="jarvis-name"><div class="orb">J</div><div><strong>JARVIS</strong><div class="status">Interface ready</div></div></div><span class="gold" style="font-size:.8rem">AI ASSISTANT</span></div>
+<div class="chatlog" id="chatlog" aria-live="polite"><div class="msg bot">Welcome to the Kingdom. I am Jarvis. Choose a mode and tell me what you would like to work on.</div></div>
+<div class="chat-controls" role="group" aria-label="Jarvis mode"><button class="chip active" data-mode="Chat">✧ Chat</button><button class="chip" data-mode="Deep Thinking">◈ Deep Thinking</button><button class="chip" data-mode="Image Creation">▧ Image Creation</button></div>
+<form class="chat-compose" id="chatForm"><input id="prompt" autocomplete="off" placeholder="Ask Jarvis anything..." aria-label="Message Jarvis"><button class="send" type="submit">Send ↑</button></form>
+<p class="hint">Demo interface: connect your own secure AI backend to enable real Jarvis replies and image generation.</p>
+</div>
+<aside class="jarvis-panel"><div class="eyebrow">Jarvis capabilities</div><h3 style="margin:7px 0">Ready to assist</h3><ul class="cap-list"><li><span>✦</span> Creative ideas and writing</li><li><span>◈</span> Step-by-step reasoning</li><li><span>▧</span> Image prompt creation</li><li><span>⌘</span> Project planning</li><li><span>⌁</span> Learning and explanations</li></ul></aside>
+</div></div></section>
+<section class="section" id="projects"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Make ideas real</div><h2>Project Center</h2><p>Your creations belong here.</p></div><div class="project-tools"><input id="projectSearch" placeholder="Search projects..." aria-label="Search projects"><button class="primary" id="addProjectBtn">＋ Add project</button></div></div>
+<div class="project-form" id="projectForm"><form id="newProjectForm"><div class="form-grid"><input id="projectTitle" placeholder="Project name" required maxlength="60"><input id="projectCategory" placeholder="Category (e.g. AI, Design)" maxlength="35"><textarea id="projectDescription" placeholder="What are you building?" maxlength="300"></textarea></div><div class="form-actions"><button class="primary" type="submit">Save project</button><button class="secondary" type="button" id="cancelProject">Cancel</button></div></form></div>
+<div class="project-grid" id="projectGrid"><div class="empty">Your project space is ready. Add your first project to begin.</div></div>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>♛ <strong class="gold">KINGDOM OF MASTERMINDS</strong></span><span>Built for ideas that deserve to become real.</span></div></footer>
+<script>
+const $ = s => document.querySelector(s);
+const nav = $('#navlinks'), menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+
+let mode='Chat';
+document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');mode=btn.dataset.mode;
+  $('#prompt').placeholder=mode==='Image Creation'?'Describe the image you want Jarvis to create...':mode==='Deep Thinking'?'Ask a question you want to explore deeply...':'Ask Jarvis anything...';
+}));
+function addMessage(text,who){const div=document.createElement('div');div.className='msg '+who;div.textContent=text;$('#chatlog').appendChild(div);$('#chatlog').scrollTop=$('#chatlog').scrollHeight;}
+$('#chatForm').addEventListener('submit',async e=>{
+ e.preventDefault();const input=$('#prompt'),message=input.value.trim();if(!message)return;
+ addMessage(message,'user');input.value='';
+ addMessage(mode==='Image Creation'?'Image request prepared. Connect an image-generation service to render it.':mode==='Deep Thinking'?'Deep-thinking request prepared. Connect your AI backend to receive a full analysis.':'Jarvis is ready for connection. Add your backend endpoint to enable live AI responses.','bot');
+ // Backend integration: POST {message, mode} to /api/jarvis and render the returned reply.
+ // Keep provider API keys on the server; never place secret keys in this HTML file.
+});
+const STORAGE_KEY='kom_projects_v1';
+let projects=[];try{projects=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(!Array.isArray(projects))projects=[];}catch{projects=[];}
+function renderProjects(filter=''){
+ const grid=$('#projectGrid');grid.replaceChildren();
+ const shown=projects.filter(p=>(p.title+' '+p.category+' '+p.description).toLowerCase().includes(filter.toLowerCase()));
+ if(!shown.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=projects.length?'No projects match your search.':'Your project space is ready. Add your first project to begin.';grid.appendChild(empty);return;}
+ shown.forEach(p=>{const card=document.createElement('article');card.className='project-card';const tag=document.createElement('div');tag.className='tag';tag.textContent=p.category||'Project';const title=document.createElement('h3');title.textContent=p.title;const desc=document.createElement('p');desc.textContent=p.description||'A new idea in the making.';const date=document.createElement('small');date.textContent='Added '+p.date;card.append(tag,title,desc,date);grid.appendChild(card);});
+}
+renderProjects();
+$('#projectSearch').addEventListener('input',e=>renderProjects(e.target.value));
+$('#addProjectBtn').addEventListener('click',()=>{$('#projectForm').classList.toggle('show');$('#projectTitle').focus();});
+$('#cancelProject').addEventListener('click',()=>$('#projectForm').classList.remove('show'));
+$('#newProjectForm').addEventListener('submit',e=>{
+ e.preventDefault();const title=$('#projectTitle').value.trim();if(!title)return;
+ projects.unshift({title,category:$('#projectCategory').value.trim(),description:$('#projectDescription').value.trim(),date:new Date().toLocaleDateString()});
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(projects));}catch{}
+ e.target.reset();$('#projectForm').classList.remove('show');renderProjects($('#projectSearch').value);
+});
+</script>
+</body></html>
